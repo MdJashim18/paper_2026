@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Researchers</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Figtree', sans-serif; background: #f9fafb; padding: 32px 39px; }
+  .people { max-width: 1632px; margin: 0 auto; display: grid; gap: 24px; }
+  .person {
+    display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; align-items: start;
+    padding: 32px 37px; background: #fff; border: 1px solid #f1f2f4; border-radius: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+  .person img { width: 180px; height: 204px; object-fit: cover; border-radius: 14px; display: block; }
+  .person h3 { font-size: 24px; color: #008a4e; margin-bottom: 8px; }
+  .person ul { list-style: none; }
+  .person li { padding: 14px 0; border-top: 1px solid #eef0f2; }
+  .person li:first-child { border-top: 0; }
+  .paper { font-size: 19px; line-height: 28px; color: #111827; font-weight: 600; }
+  .venue { font-size: 16px; line-height: 24px; color: #6b7280; margin-top: 4px; }
+  @media (max-width: 600px) {
+    body { padding: 16px; }
+    .person { grid-template-columns: 1fr; padding: 24px; gap: 16px; }
+    .person img { margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="people" id="people"></div>
+
+<script>
+// Ekhane data boshan. Notun manush = notun { }, notun paper = papers er vitore notun { }
+const people = [
+    {
+    name: "Gobinda Bhattacharjee",
+    image: "https://i.ibb.co.com/DHdLfJjX/Whats-App-Image-2026-12-31-at-20-55-38.jpg",
+    papers: [
+      { title: "SemBERT: Semantic BERT Embeddings and HDBSCAN Clustering for Unsupervised Log Parsing and Template Mining in Large-Scale Distributed Systems", Publisher: "Tech Science Press, 2026" },
+    //   { title: "Paper title two", published: "Conference name, 2025" }
+    ]
+  },
+    {
+    name: "Arpi Das",
+    image: "person3.jpg",
+    papers: [
+      { title: "A Lightweight ML Framework for Crop Selection and Yield Estimation on Low-End Devices", Publisher: "IEEE, 2026" },
+      { title: "A Hierarchical Approach to Bengali Accident News Classification Using Transfer Learning.", Publisher: "EBSCOhost, 2026" }
+    ]
+  },
+  {
+    name: "M. Aktaruzzaman Opu",
+    image: "https://i.ibb.co.com/ccg8SqCG/216818670789229.png",
+    papers: [
+      { title: "A Comparative Study of Multi-Criteria Decision-Making Methods for Selecting Sustainable Energy Projects in Rangamati, Bangladesh", Publisher: "IEEE, 2026" },
+    //   { title: "Paper title two", published: "Conference name, 2025" }
+    ]
+  },
+  {
+    name: "Ishtiaq Uddin",
+    image: "https://i.ibb.co.com/HL8KKXB5/Whats-App-Image-2026-12-31-at-20-03-12.jpg",
+    papers: [
+      { title: "A Comparative Study of Multi-Criteria Decision-Making Methods for Selecting Sustainable Energy Projects in Rangamati, Bangladesh", Publisher: "IEEE, 2026" },
+    ]
+  },
+  {
+    name: "Md Alif Hossen Prince",
+    image: "https://i.ibb.co.com/tTZ2QxJm/princ-3712173-small.gif",
+    papers: [
+      { title: "An Explainable Hybrid Transformer-Based Feature Fusion Approach for Smishing Detection in Cybersecurity", Publisher: "IEEE, 2026" },
+    //   { title: "Paper title two", Publisher: "Conference name, 2025" }
+    ]
+  },
+  {
+    name: "Nusrat Jahan",
+    image: "person4.jpg",
+    papers: [
+      { title: "An Integrated ANP, AHP, and TOPSIS Model for Disaster Management Strategy Selection in the Chittagong Hill Tracts: A Case Study", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Sadia Naznin Ananna",
+    image: "person4.jpg",
+    papers: [
+      { title: "Benchmarking Generative Adversarial Networks Against Traditional Classifiers for Parkinson’s Disease Detection", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Rahul Biswas",
+    image: "https://i.ibb.co.com/hFxT01RN/Whats-App-Image-2026-12-31-at-20-29-50.jpg",
+    papers: [
+      { title: "A Multi-Criteria Decision Making Approach to Selecting Backend Programming Languages Using AHP and TOPSIS", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Sukanta Datta",
+    image: "https://i.ibb.co.com/B24qyHmP/201124382929575.jpg",
+    papers: [
+      { title: "A Multi-Criteria Decision Making Approach to Selecting Backend Programming Languages Using AHP and TOPSIS", Publisher: "IEEE, 2026" },
+      { title: "CASSIDY: A Continual Adaptive System for Secure and Interpretable Drift-Aware IoT Anomaly Detection", Publisher: "Tech Science Press, 2026" }
+    ]
+  },
+  {
+    name: "Mohammad Jashim Uddin",
+    image: "https://i.ibb.co.com/TBBgkjCQ/Jashim1.jpg",
+    papers: [
+      { title: "Ranking AI-Generated Misinformation Threats Under Uncertainty: A Hybrid DS/ER and Belief Rule-Based Decision Framework", Publisher: "IEEE, 2026" },
+      { title: "An Annotated Image Dataset of Mango, Lychee, and Jackfruit Leaf Diseases from the Chittagong Hill Tracts of Bangladesh", Publisher: "Mendeley Data, 2026" }
+    ]
+  },
+  {
+    name: "Suvadra Barua Hira",
+    image: "https://i.ibb.co.com/rRvMBrNX/Whats-App-Image-2026-12-31-at-21-20-18.jpg",
+    papers: [
+      { title: "A Belief Rule-Base Decision-Support System for March Hydration-Break Recommendation Under Uncertainty: Application to the 2026 FIFA World Cup", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Mohammad Kamrul Hassan",
+    image: "https://i.ibb.co.com/rRvMBrNX/Whats-App-Image-2026-12-31-at-21-20-18.jpg",
+    papers: [
+      { title: "A Belief Rule-Base Decision-Support System for March Hydration-Break Recommendation Under Uncertainty: Application to the 2026 FIFA World Cup", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Joyanta Dev Nath",
+    image: "https://i.ibb.co.com/bgQqDGh8/Whats-App-Image-2026-12-31-at-21-31-35.jpg",
+    papers: [
+      { title: "Intelligent Hotel Selection Under Uncertainty:An Integrated Dempster–Shafer Evidential Reasoning and Belief Rule Base Framework for Optimized Decision Support", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Ashok Paul",
+    image: "https://i.ibb.co.com/qLx4VWpX/Whats-App-Image-2026-12-31-at-21-31-36.jpg",
+    papers: [
+      { title: "Intelligent Hotel Selection Under Uncertainty:An Integrated Dempster–Shafer Evidential Reasoning and Belief Rule Base Framework for Optimized Decision Support", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Abidul Islam",
+    image: "https://i.ibb.co.com/4RSLf3sV/Whats-App-Image-2026-12-31-at-21-46-09.jpg",
+    papers: [
+      { title: "Comparative Analysis of Mobile Network Operators (MNOs) in Mountainous Educational Institutes: A Case Study on Rangamati Science and Technology University", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Sayeda Mofatteha Ahmed",
+    image: "",
+    papers: [
+      { title: "Comparative Analysis of Mobile Network Operators (MNOs) in Mountainous Educational Institutes: A Case Study on Rangamati Science and Technology University", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Nokibul Absar Shawon",
+    image: "https://i.ibb.co.com/bj4r7BQm/Whats-App-Image-2026-12-31-at-21-49-37-1.jpg",
+    papers: [
+      { title: "An Annotated Image Dataset of Mango, Lychee, and Jackfruit Leaf Diseases from the Chittagong Hill Tracts of Bangladesh", Publisher: "Mendeley Data, 2026" }
+    ]
+  },
+  {
+    name: "Salman Siddique Jewel",
+    image: "https://i.ibb.co.com/Kz2J9t0c/Whats-App-Image-2026-12-31-at-21-49-37.jpg",
+    papers: [
+      { title: "An Annotated Image Dataset of Mango, Lychee, and Jackfruit Leaf Diseases from the Chittagong Hill Tracts of Bangladesh", Publisher: "Mendeley Data, 2026" }
+    ]
+  },
+  {
+    name: "Annah Tripura",
+    image: "",
+    papers: [
+      { title: "An Annotated Image Dataset of Mango, Lychee, and Jackfruit Leaf Diseases from the Chittagong Hill Tracts of Bangladesh", Publisher: "Mendeley Data, 2026" }
+    ]
+  },
+  {
+    name: "Joyee Das",
+    image: "https://i.ibb.co.com/r1b3Phn/Whats-App-Image-2026-12-31-at-22-01-14.jpg",
+    papers: [
+      { title: "Effect of Prompt Length on AI Response Quality: An Evidential Reasoning Approach", Publisher: "IEEE, 2026" }
+    ]
+  },
+  {
+    name: "Soroj Dev",
+    image: "https://i.ibb.co.com/27mmbXrG/Whats-App-Image-2026-12-31-at-22-01-13.jpg",
+    papers: [
+      { title: "Effect of Prompt Length on AI Response Quality: An Evidential Reasoning Approach", Publisher: "IEEE, 2026" }
+    ]
+  },
+];
+
+const manIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 372 420'%3E%3Crect width='372' height='420' fill='%23e5e7eb'/%3E%3Cg fill='%239ca3af'%3E%3Ccircle cx='186' cy='160' r='80'/%3E%3Cpath d='M46 420c0-95 62-150 140-150s140 55 140 150z'/%3E%3C/g%3E%3C/svg%3E";
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+for (const person of people) {
+  const card = el("section", "", "person");
+  const img = el("img");
+  img.alt = person.name;
+  img.onerror = () => { img.onerror = null; img.src = manIcon; };
+  img.src = person.image || manIcon;
+
+  const info = el("div");
+  const list = el("ul");
+  for (const paper of person.papers) {
+    const item = el("li");
+    item.append(el("p", paper.title, "paper"), el("p", "Publisher: " + paper.Publisher, "venue"));
+    list.append(item);
+  }
+  info.append(el("h3", person.name), list);
+  card.append(img, info);
+  document.getElementById("people").append(card);
+}
+</script>
+</body>
+</html>
